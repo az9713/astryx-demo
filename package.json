@@ -10,8 +10,8 @@
     "astryx": "node node_modules/@astryxdesign/cli/bin/astryx.mjs"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "az9713",
+  "license": "MIT",
   "dependencies": {
     "@astryxdesign/core": "^0.1.2",
     "@astryxdesign/theme-butter": "^0.1.2",

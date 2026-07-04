@@ -205,6 +205,12 @@ Key libraries: `@astryxdesign/core`, `@astryxdesign/theme-{neutral,butter,y2k}`,
 
 ---
 
+## License
+
+[MIT](LICENSE) © 2026 az9713 — covering this project's original work (the app shell, the `astryx-max` skill, and the refinements).
+
+Note: `src/DashboardTemplate.tsx` is derived from Astryx's `dashboard` template and remains **© Meta Platforms, Inc.** under Astryx's own [MIT license](https://github.com/facebook/astryx) — its copyright header is left intact. React, Vite, recharts, and heroicons are likewise MIT.
+
 ## Credits
 
 - **Astryx** — Meta / Facebook open source: https://github.com/facebook/astryx
