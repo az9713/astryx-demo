@@ -8,6 +8,14 @@ A hands-on, educational showcase of **[Astryx](https://github.com/facebook/astry
 - **Inspiration (walkthrough video):** https://www.youtube.com/watch?v=-HEdqzzYKco (AI Labs)
 - This project was built collaboratively with **Claude Code** as a live coding + design session; the README doubles as a lab notebook of the real turns and gotchas.
 
+## ▶ Live demo
+
+### **https://az9713.github.io/astryx-demo/**
+
+The dashboard below is running live — **click any screenshot to open the real, interactive app** (toggle the themes, flip Raw/Refined, switch dark mode).
+
+[![Astryx demo — refined analytics dashboard, neutral theme](docs/01-refined-neutral.png)](https://az9713.github.io/astryx-demo/)
+
 ---
 
 ## Table of contents
@@ -53,6 +61,12 @@ Why it works: every component reads its appearance from a **theme** (a set of de
 
 > The value isn't "users can pick a theme." It's that **rebranding or restyling later costs one line instead of an afternoon of find-and-replace CSS — and never drifts.**
 
+The same dashboard, same code, under two other themes — each is *one import line* (click to open live):
+
+| Butter | Y2K |
+|:---:|:---:|
+| [![Butter theme](docs/03-refined-butter.png)](https://az9713.github.io/astryx-demo/) | [![Y2K theme](docs/04-refined-y2k.png)](https://az9713.github.io/astryx-demo/) |
+
 ### Demo 2 — `astryx-max` (pushing past generic)
 Toggle **Raw ↔ Refined**.
 - **Raw** = the stock Astryx `dashboard` template: chart-first, four equal-weight metric cards.
@@ -60,8 +74,14 @@ Toggle **Raw ↔ Refined**.
 
 Every refinement stays **token-driven**, so Refined still reskins with Demo 1's themes and flips with dark mode. (Try Refined + Y2K + Dark together.)
 
+| Raw — stock template (chart-first, 4 equal cards) | Refined — `astryx-max` (KPI-first, hero + muted) |
+|:---:|:---:|
+| [![Raw dashboard](docs/02-raw-neutral.png)](https://az9713.github.io/astryx-demo/) | [![Refined dashboard](docs/01-refined-neutral.png)](https://az9713.github.io/astryx-demo/) |
+
 ### Demo (bonus) — Dark mode
 Click **Dark**. One `mode` prop on `<Theme>` re-tokenizes the entire surface. Hand-rolled, dark mode is a project; here it's free because components read from tokens.
+
+[![Dark mode](docs/05-refined-neutral-dark.png)](https://az9713.github.io/astryx-demo/)
 
 ---
 
@@ -164,9 +184,13 @@ Testing an Astryx build (and the `astryx-max` loop) is **visual and behavioral**
 │   ├── App.tsx                   <Theme> + Demo 1 (themes) + Demo 2 (Raw/Refined) + dark
 │   └── DashboardTemplate.tsx     Astryx `dashboard` template; takes `refined?: boolean`
 ├── .claude/skills/astryx-max/    the reverse-engineered skill (see above)
+├── .github/workflows/deploy.yml  builds + deploys to GitHub Pages on every push to main
+├── docs/                         README screenshots
 ├── CLAUDE.md                     project notes, incl. the pages/app gotcha
 └── README.md                     you are here
 ```
+
+**Live deployment:** pushing to `main` triggers a GitHub Actions workflow that runs `npm ci && npm run build` and publishes `dist/` to GitHub Pages at the URL above. `vite.config.mjs` sets `base: '/astryx-demo/'` for the build so assets resolve under the Pages sub-path (local `npm run dev` stays at `/`).
 
 Key libraries: `@astryxdesign/core`, `@astryxdesign/theme-{neutral,butter,y2k}`, `@astryxdesign/cli` (dev), `recharts@^2`, `@heroicons/react`, `vite` + `@vitejs/plugin-react-swc`.
 
